@@ -2,22 +2,30 @@ import {
   Controller,
   Post,
   Body,
-  /*Get,
-  Patch,
+  Get,
   Param,
+  Patch,
   Delete,
-  ParseIntPipe*/
+  ParseIntPipe,
 } from '@nestjs/common';
 import { VehicleService } from './vehicle.service.js';
 import { CreateVehicleDto } from './dto/create-vehicle.dto.js';
 import { CreateVehicle } from './use-cases/create-vehicle.js';
-// import { UpdateVehicleDto } from './dto/update-vehicle.dto.js';
+import { ListAllVehicle } from './use-cases/listall-vehicle.js';
+import { ListIdVehicle } from './use-cases/listid-vehicle.js';
+import { UpdateVehicleDto } from './dto/update-vehicle.dto.js';
+import { UpdateVehicle } from './use-cases/update-vehicle.js';
+import { DeleteVehicle } from './use-cases/delete-vehicle.js';
 
 @Controller('vehicle/')
 export class VehicleController {
   constructor(
     private readonly vehicleService: VehicleService,
     private readonly createVehicleUseCase: CreateVehicle,
+    private readonly listAllVehicleUseCase: ListAllVehicle,
+    private readonly listIdVehicleUseCase: ListIdVehicle,
+    private readonly updateVehicleUseCase: UpdateVehicle,
+    private readonly deleteVehicleUseCase: DeleteVehicle,
   ) {}
 
   @Post('/create')
@@ -25,14 +33,14 @@ export class VehicleController {
     return this.createVehicleUseCase.execute(createVehicle);
   }
 
-  /*@Get()
+  @Get()
   findAll() {
-    return this.vehicleService.findAll();
+    return this.listAllVehicleUseCase.execute();
   }
 
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.vehicleService.findOne(id);
+    return this.listIdVehicleUseCase.execute(id);
   }
 
   @Patch(':id/update')
@@ -40,11 +48,11 @@ export class VehicleController {
     @Param('id', ParseIntPipe) id: number,
     @Body() updateVehicle: UpdateVehicleDto,
   ) {
-    return this.vehicleService.update(id, updateVehicle);
+    return this.updateVehicleUseCase.execute(id, updateVehicle);
   }
 
   @Delete(':id/delete')
   remove(@Param('id', ParseIntPipe) id: number) {
-    return this.vehicleService.remove(id);
-  }*/
+    return this.deleteVehicleUseCase.execute(id);
+  }
 }
