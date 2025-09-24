@@ -4,7 +4,6 @@ import { UpdateClientDto } from './dto/update-client.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Client } from './entities/client.entity.js';
 import { Repository } from 'typeorm';
-//import { CreateClient } from './user-cases/service.js';
 
 @Injectable()
 export class ClientService {

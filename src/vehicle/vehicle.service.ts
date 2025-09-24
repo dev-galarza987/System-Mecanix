@@ -16,7 +16,7 @@ export class VehicleService {
     @InjectRepository(Vehicle) private vehicleRepository: Repository<Vehicle>,
   ) {}
 
-  async create(createVehicle: CreateVehicleDto): Promise<void> {
+  async create(createVehicle: CreateVehicleDto) {
     try {
       const createVehicleUseCase = new CreateVehicle(this.vehicleRepository);
       await createVehicleUseCase.execute(createVehicle);

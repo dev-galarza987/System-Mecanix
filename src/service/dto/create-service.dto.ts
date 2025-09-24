@@ -7,7 +7,7 @@ export class CreateServiceDto {
 
   @IsNotEmpty({ message: 'El description del servicio no puede estar vacio' })
   @IsString({ message: 'El description del servicio debe ser un string' })
-  description?: string;
+  description!: string;
 
   @IsNotEmpty({ message: 'El price del servicio no puede estar vacio' })
   @IsNumber({}, { message: 'El price del servicio debe ser un numero' })

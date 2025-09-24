@@ -12,11 +12,11 @@ import { ServiceService } from './service.service.js';
 import { CreateServiceDto } from './dto/create-service.dto.js';
 import { UpdateServiceDto } from './dto/update-service.dto.js';
 
-@Controller('service')
+@Controller({ path: 'service' })
 export class ServiceController {
   constructor(private readonly serviceService: ServiceService) {}
 
-  @Post()
+  @Post('/create')
   create(@Body() createService: CreateServiceDto) {
     return this.serviceService.create(createService);
   }
@@ -31,7 +31,7 @@ export class ServiceController {
     return this.serviceService.findOne(id);
   }
 
-  @Patch(':id')
+  @Patch(':id/update')
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateService: UpdateServiceDto,
@@ -39,7 +39,7 @@ export class ServiceController {
     return this.serviceService.update(id, updateService);
   }
 
-  @Delete(':id')
+  @Delete(':id/delete')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.serviceService.remove(id);
   }
