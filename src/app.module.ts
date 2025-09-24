@@ -10,6 +10,7 @@ import { VehicleModule } from './vehicle/vehicle.module.js';
 import { ServiceModule } from './service/service.module.js';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { ReservateModule } from './reservate/reservate.module.js';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { dirname } from 'path';
     ClientModule,
     VehicleModule,
     ServiceModule,
+    ReservateModule,
   ],
   controllers: [AppController],
   providers: [AppService],
